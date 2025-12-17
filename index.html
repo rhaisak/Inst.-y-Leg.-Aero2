@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Instituciones y Legislación Aeronáutica – Set 2</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px}
+.container{max-width:950px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+h1{text-align:center}
+.question{margin-bottom:18px}
+.options button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccc;border-radius:5px;cursor:pointer;background:#eee;text-align:left}
+.options button.correct{background:#c8f7c5;border-color:#2ecc71}
+.options button.wrong{background:#f7c5c5;border-color:#e74c3c}
+.explanation{font-size:.9em;margin-top:5px}
+#score{font-weight:bold;margin:15px 0}
+#final{display:none;text-align:center}
+#finish{background:#333;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Instituciones y Legislación Aeronáutica – Test (Set 2)</h1>
+<div id="score">Aciertos: 0 | Errores: 0</div>
+<div id="quiz"></div>
+<button id="finish" onclick="finishTest()">Finalizar test</button>
+<div id="final"></div>
+</div>
+
+<script>
+const questions = [
+{q:"1. El ámbito de aplicación del Convenio de Chicago se refiere a:",a:["Aeronaves militares","Aviación civil internacional","Aviación civil nacional","Transporte terrestre"],c:1,e:"El Convenio excluye aeronaves de Estado."},
+{q:"2. Una aeronave de Estado es:",a:["Toda aeronave pública","Aeronave militar, aduanera o policial","Aeronave estatal matriculada","Aeronave de línea aérea"],c:1,e:"Definición del art. 3 Chicago."},
+{q:"3. Las aeronaves de Estado pueden sobrevolar otro Estado:",a:["Libremente","Con autorización","Siempre en emergencia","Nunca"],c:1,e:"Requieren permiso."},
+{q:"4. El principio de igualdad de trato entre Estados se recoge en:",a:["Varsovia","Chicago","Montreal","Roma"],c:1,e:"Principio básico OACI."},
+{q:"5. La nacionalidad de una aeronave depende de:",a:["Lugar de operación","Estado de matrícula","Fabricante","Propietario"],c:1,e:"Registro estatal."},
+
+{q:"6. La matrícula de una aeronave identifica:",a:["La compañía","El tipo","El Estado y aeronave","El aeródromo base"],c:2,e:"Marca de nacionalidad + matrícula."},
+{q:"7. Los derechos de tráfico aéreo se conocen como:",a:["Libertades del aire","Derechos soberanos","Convenios multilaterales","SARPs"],c:0,e:"Libertades del aire."},
+{q:"8. La primera libertad del aire permite:",a:["Embarcar pasajeros","Sobrevolar sin aterrizar","Aterrizar comercialmente","Cabotaje"],c:1,e:"Derecho de sobrevuelo."},
+{q:"9. El cabotaje corresponde a:",a:["5ª libertad","7ª libertad","8ª y 9ª libertades","3ª libertad"],c:2,e:"Tráfico interno."},
+{q:"10. Las libertades del aire se regulan mediante:",a:["Reglamentos UE","Convenios bilaterales","Anexos OACI","AIP"],c:1,e:"Acuerdos entre Estados."},
+
+{q:"11. Un convenio bilateral aéreo regula:",a:["Seguridad operacional","Condiciones del transporte aéreo","Licencias ATC","Meteorología"],c:1,e:"Acceso al mercado."},
+{q:"12. Un acuerdo multilateral implica:",a:["Dos Estados","Varios Estados","Solo UE","Solo OACI"],c:1,e:"Más de dos partes."},
+{q:"13. El control del cumplimiento de SARPs corresponde a:",a:["Estados","OACI directamente","EASA","EUROCONTROL"],c:0,e:"Responsabilidad estatal."},
+{q:"14. Una diferencia OACI debe notificarse:",a:["En NOTAM","En AIP","A la OACI","A EUROCONTROL"],c:2,e:"Procedimiento formal."},
+{q:"15. Las diferencias publicadas sirven para:",a:["Eliminar SARPs","Informar a otros Estados","Cambiar reglamentos","Evitar inspecciones"],c:1,e:"Transparencia internacional."},
+
+{q:"16. El derecho aeronáutico público regula:",a:["Contratos","Responsabilidad civil","Relaciones Estado-aviación","Seguros"],c:2,e:"Ámbito público."},
+{q:"17. El derecho aeronáutico privado regula:",a:["Espacio aéreo","Responsabilidad y contratos","ATS","AIS"],c:1,e:"Ámbito civil."},
+{q:"18. La investigación técnica de accidentes es:",a:["Judicial","Punitiva","Preventiva","Administrativa sancionadora"],c:2,e:"No asigna culpas."},
+{q:"19. Las recomendaciones de seguridad:",a:["Son obligatorias","Son orientativas","Sancionan","Modifican leyes"],c:1,e:"No vinculantes."},
+{q:"20. Un informe final de accidente lo emite:",a:["Juez","AESA","CIAIAC","ENAIRE"],c:2,e:"Órgano investigador."},
+
+{q:"21. El proveedor ATS actúa bajo:",a:["Autonomía total","Regulación estatal","Normas privadas","Convenios bilaterales"],c:1,e:"Marco regulado."},
+{q:"22. La separación entre proveedor y regulador busca:",a:["Reducir costes","Independencia y seguridad","Eliminar duplicidades","Aumentar control político"],c:1,e:"Principio europeo."},
+{q:"23. La certificación de proveedores SNA corresponde a:",a:["ENAIRE","AESA","EASA","EUROCONTROL"],c:1,e:"Autoridad nacional."},
+{q:"24. EASA desarrolla:",a:["Servicios ATS","Normativa técnica común","AIP","NOTAM"],c:1,e:"Regulación europea."},
+{q:"25. EUROCONTROL no se encarga de:",a:["ATFCM","Cobro de tasas","Certificación de pilotos","Gestión de red"],c:2,e:"No certifica."},
+
+{q:"26. ATFCM tiene como objetivo:",a:["Separación","Gestión de capacidad","Meteorología","Investigación"],c:1,e:"Gestión de flujos."},
+{q:"27. La Network Manager pertenece a:",a:["EASA","EUROCONTROL","OACI","Comisión Europea"],c:1,e:"Gestión red europea."},
+{q:"28. El Plan de Vuelo se regula en:",a:["Anexo 2","Anexo 11","Anexo 15","Doc 4444"],c:3,e:"PANS-ATM."},
+{q:"29. El Doc 4444 es:",a:["SARPs","PANS-ATM","Circular","Reglamento UE"],c:1,e:"Procedimientos."},
+{q:"30. Los PANS:",a:["Son leyes","Son obligatorios","Complementan SARPs","Sustituyen anexos"],c:2,e:"Aplicación práctica."},
+
+{q:"31. La información AIS debe ser:",a:["Completa y actualizada","Solo permanente","Solo nacional","Solo cartográfica"],c:0,e:"Principio básico."},
+{q:"32. Un SUP AIP contiene:",a:["Información urgente","Cambios temporales de larga duración","Cambios permanentes","Reglamentos"],c:1,e:"Suplemento."},
+{q:"33. Una AIC es:",a:["Circular informativa","Carta aeronáutica","NOTAM","Anexo"],c:0,e:"Información explicativa."},
+{q:"34. La publicación de NOTAM sigue el principio de:",a:["Periodicidad","Urgencia","Permanencia","Escala"],c:1,e:"Cambios inmediatos."},
+{q:"35. Un NOTAM debe cancelarse cuando:",a:["Se publica AIP","Pierde vigencia","Pasa AIRAC","Se emite otro"],c:1,e:"Fin de validez."},
+
+{q:"36. La seguridad operacional se basa en:",a:["Cero errores","Gestión de riesgos","Disciplina","Automatización"],c:1,e:"Safety Management."},
+{q:"37. El SMS es obligatorio para:",a:["Aerolíneas","Proveedores ATS","Aeródromos","Todas"],c:3,e:"Marco OACI."},
+{q:"38. Safety I se centra en:",a:["Éxitos","Fallos","Resiliencia","Flexibilidad"],c:1,e:"Visión tradicional."},
+{q:"39. Safety II se centra en:",a:["Errores","Cumplimiento","Cómo las cosas funcionan bien","Sanción"],c:2,e:"Enfoque moderno."},
+{q:"40. La cultura justa implica:",a:["Impunidad","Responsabilidad equilibrada","Sanción automática","Ausencia de control"],c:1,e:"Just culture."},
+
+{q:"41. La autoridad competente dicta:",a:["Procedimientos internos","Normas técnicas","Regulación obligatoria","AIP"],c:2,e:"Poder normativo."},
+{q:"42. Un proveedor no puede modificar:",a:["Procedimientos internos","Servicios","Normativa","Turnos"],c:2,e:"No regula."},
+{q:"43. El incumplimiento normativo puede generar:",a:["Solo advertencias","Responsabilidad administrativa","Solo penal","Ninguna"],c:1,e:"Régimen sancionador."},
+{q:"44. El derecho comunitario tiene:",a:["Igual rango","Rango inferior","Primacía","Carácter opcional"],c:2,e:"Primacía UE."},
+{q:"45. La supervisión continua busca:",a:["Sancionar","Detectar desviaciones","Eliminar proveedores","Reducir personal"],c:1,e:"Función básica."},
+
+{q:"46. La competencia sancionadora en España corresponde a:",a:["ENAIRE","AESA","CIAIAC","EASA"],c:1,e:"Autoridad nacional."},
+{q:"47. La formación ATC está regulada por:",a:["ENAIRE","AESA y normativa UE","EUROCONTROL","OACI directamente"],c:1,e:"Marco europeo."},
+{q:"48. Las licencias ATC son:",a:["Permanentes","Revocables","Transferibles","Automáticas"],c:1,e:"Sujetas a requisitos."},
+{q:"49. La legislación aeronáutica se caracteriza por ser:",a:["Estable","Rígida","Altamente técnica","Local"],c:2,e:"Contenido técnico."},
+{q:"50. El objetivo final del sistema normativo aeronáutico es:",a:["Eficiencia","Uniformidad","Seguridad del transporte aéreo","Control estatal"],c:2,e:"Pregunta de cierre."}
+];
+
+let score=0, errors=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach(q=>{
+const div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<p><b>${q.q}</b></p>`;
+const opts=document.createElement("div");
+opts.className="options";
+q.a.forEach((opt,j)=>{
+const b=document.createElement("button");
+b.innerText=String.fromCharCode(97+j)+") "+opt;
+b.onclick=()=>{
+if(b.classList.contains("correct")||b.classList.contains("wrong")) return;
+if(j===q.c){ b.classList.add("correct"); score++; }
+else{ b.classList.add("wrong"); errors++; opts.children[q.c].classList.add("correct"); }
+document.getElementById("score").innerText=`Aciertos: ${score} | Errores: ${errors}`;
+const exp=document.createElement("div");
+exp.className="explanation";
+exp.innerText=q.e;
+div.appendChild(exp);
+};
+opts.appendChild(b);
+});
+div.appendChild(opts);
+quiz.appendChild(div);
+});
+
+function finishTest(){
+const nota=Math.max(0, score - errors*0.33).toFixed(2);
+const final=document.getElementById("final");
+final.style.display="block";
+final.innerHTML=`<h2>Resultado final</h2><p><b>${nota} / 50</b></p><p><b>${nota>=25?"APROBADO":"SUSPENSO"}</b></p>`;
+}
+</script>
+</body>
+</html>
